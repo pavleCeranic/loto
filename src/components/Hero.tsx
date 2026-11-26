@@ -1,11 +1,47 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from './ui/Button';
 import { motion } from 'framer-motion';
 import { UserCheck, MonitorCheck, Grid2x2Check, ArrowRight } from 'lucide-react';
 import heroKitchen from '../assets/hero/hero-kuhinja.jpg?w=1400&format=webp&quality=88&imagetools';
 import heroTvWall from '../assets/hero/hero-tv-zid.jpg?w=900&format=webp&quality=88&imagetools';
 import heroDarkKitchen from '../assets/hero/hero-tamna-kuhinja.jpg?w=1600&format=webp&quality=88&imagetools';
+import hero2Kitchen from '../assets/hero/hero2-kuhinja-ostrvo.jpg?w=1400&format=webp&quality=88&imagetools';
+import hero2Living from '../assets/hero/hero2-dnevna-pregrada.jpg?w=1200&format=webp&quality=88&imagetools';
+import hero2Bedroom from '../assets/hero/hero2-spavaca-hrast.jpg?w=900&format=webp&quality=88&imagetools';
+import hero3Kitchen from '../assets/hero/hero3-kuhinja-orah.jpg?w=1400&format=webp&quality=88&imagetools';
+import hero3TvWall from '../assets/hero/hero3-tv-zid-mermer.jpg?w=900&format=webp&quality=88&imagetools';
+import hero3Wardrobe from '../assets/hero/hero3-plakar-hodnik.jpg?w=900&format=webp&quality=88&imagetools';
+
+type HeroImage = { src: string; alt: string };
+
+/**
+ * Tri unaprijed složena kolaža naslovne. Pri svakom učitavanju stranice nasumično se bira jedan,
+ * a preglednik preuzima samo slike izabranog seta (sajt ostaje jednako lagan).
+ * Redoslijed u setu: [velika lijevo, gore desno, dolje desno].
+ */
+const heroSets: [HeroImage, HeroImage, HeroImage][] = [
+[
+{ src: heroKitchen, alt: 'Кухиња по мјери са витринама у плавој и храсту' },
+{ src: heroTvWall, alt: 'ТВ зид у храсту са LED освјетљењем' },
+{ src: heroDarkKitchen, alt: 'Тамна кухиња са острвом у храсту' }],
+
+[
+{ src: hero2Kitchen, alt: 'Бијела кухиња са острвом и трпезаријским столом у храсту' },
+{ src: hero2Living, alt: 'Дневна соба са регалом-преградом и LED освјетљењем' },
+{ src: hero2Bedroom, alt: 'Спаваћа соба са зидним панелом у храсту' }],
+
+[
+{ src: hero3Kitchen, alt: 'Кухиња у декору ораха са витрином и шанком' },
+{ src: hero3TvWall, alt: 'ТВ зид са мермерним панелом и летвицама' },
+{ src: hero3Wardrobe, alt: 'Плакар у ходнику са уграђеним ручкама' }]];
+
+
+
 export function Hero() {
+  // bira se jednom po učitavanju i ostaje isti do sljedećeg učitavanja
+  const [[mainImage, topImage, bottomImage]] = useState(
+    () => heroSets[Math.floor(Math.random() * heroSets.length)]
+  );
   return (
     <div className="relative flex items-center pt-20 pb-10 sm:pt-24 sm:pb-14 lg:min-h-screen lg:pt-32 lg:pb-16 overflow-hidden bg-[#FBF8F5]">
       {/* Background decoration */}
@@ -111,16 +147,16 @@ export function Hero() {
               {/* Kolaž stvarnih radova (slike su obrađene za naslovnu: src/assets/hero) */}
               <div className="grid h-full w-full grid-cols-[3fr_2fr] grid-rows-2 gap-1.5 md:gap-2 bg-white">
                 <img
-                  src={heroKitchen}
-                  alt="Кухиња по мјери са витринама у плавој и храсту"
+                  src={mainImage.src}
+                  alt={mainImage.alt}
                   className="row-span-2 h-full w-full object-cover" />
                 <img
-                  src={heroTvWall}
-                  alt="ТВ зид у храсту са LED освјетљењем"
+                  src={topImage.src}
+                  alt={topImage.alt}
                   className="h-full w-full object-cover" />
                 <img
-                  src={heroDarkKitchen}
-                  alt="Тамна кухиња са острвом у храсту"
+                  src={bottomImage.src}
+                  alt={bottomImage.alt}
                   className="h-full w-full object-cover" />
               </div>
 
