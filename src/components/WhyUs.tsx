@@ -1,28 +1,28 @@
 import React from 'react';
 import { Section } from './ui/Section';
 import {
-  ShieldCheck,
-  Truck,
-  PenTool,
-  Palette,
+  SwatchBook,
+  Wallet,
+  DraftingCompass,
   Wrench,
-  Puzzle} from
+  Store,
+  Truck } from
 'lucide-react';
 const features = [
 {
-  icon: Palette,
+  icon: SwatchBook,
   title: 'Велики избор материјалa',
   description:
   'Нудимо велики избор материјала, декора и произвођача за потпуно прилагођен изглед вашег простора.'
 },
 {
-  icon: ShieldCheck,
+  icon: Wallet,
   title: 'Сваки буџет је добродошао',
   description:
   'Скучен буџет? Није проблем. Прилагођавамо рјешења вашим финансијским могућностима без компромиса у квалитету израде.'
 },
 {
-  icon: PenTool,
+  icon: DraftingCompass,
   title: 'Од једноставног до сложеног',
   description:
   'Од мањих комада намјештаја до комплетног уређења стана — израђујемо рјешења по вашој мјери.'
@@ -34,7 +34,7 @@ const features = [
   'Сарадња не завршава монтажом. Доступни смо за накнадне измјене, поправке и прилагођавања — кад год вам затреба.'
 },
 {
-  icon: Puzzle,
+  icon: Store,
   title: 'Све за ваш ентеријер',
   description:
   'Код нас можете одабрати и судопере, ручкице, уређаје, окове и осталу опрему — све на једном мјесту.'

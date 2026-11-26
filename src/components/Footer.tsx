@@ -17,8 +17,7 @@ const quickLinks = [
   { label: 'Услуге', href: '/#usluge' },
   { label: 'Процес рада', href: '/#proces' },
   { label: 'Галерија радова', href: '/#galerija' },
-  { label: 'Локација и радно вријеме', href: '/#lokacija' },
-  { label: 'Контакт', href: '/#kontakt' }
+  { label: 'Контакт и локација', href: '/#kontakt' }
 ];
 
 // Prikazuju se samo kategorije koje imaju bar jedan projekat

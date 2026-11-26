@@ -5,9 +5,9 @@ import { Services } from './components/Services';
 import { WhyUs } from './components/WhyUs';
 import { Process } from './components/Process';
 import { Gallery } from './components/Gallery';
-import { LocationMap } from './components/LocationMap';
-import { Contact } from './components/Contact';
+import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { BackToTop, ScrollHint } from './components/ScrollHelpers';
 import { ServiceGalleryPage } from './pages/ServiceGalleryPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import type { CategoryId } from './data/projects';
@@ -85,8 +85,7 @@ export function App() {
             <WhyUs />
             <Process />
             <Gallery onOpenProject={openProject} onOpenCategory={(category) => navigateTo(category)} />
-            <LocationMap />
-            <Contact />
+            <ContactSection />
           </>
         ) : page === 'aboutus' ? (
           <AboutUsPage onBack={goHome} onContact={goToContact} onNavigateGallery={goToGallery} />
@@ -103,6 +102,8 @@ export function App() {
         )}
       </main>
       <Footer onNavigate={navigateTo} />
+      <ScrollHint />
+      <BackToTop />
     </div>
   );
 }
