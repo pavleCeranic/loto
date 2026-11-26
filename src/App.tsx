@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
@@ -10,37 +10,13 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ServiceGalleryPage } from './pages/ServiceGalleryPage';
 import { AboutUsPage } from './pages/AboutUsPage';
-import { CategoryId, isCategory } from './data/projects';
+import type { CategoryId } from './data/projects';
+import { navigate, parseLocation, pathFor, subscribe, upgradeLegacyHash, type PageType, type Route } from './router';
+import { applyMeta } from './seo';
 
-export type PageType = 'home' | 'aboutus' | CategoryId;
+export type { PageType } from './router';
 
-interface Route {
-  page: PageType;
-  projectId?: string;
-  /** Sekcija na naslovnoj (npr. "kontakt") na koju treba skrolovati. */
-  anchor?: string;
-}
-
-/**
- * Jednostavno rutiranje preko hash-a, da rade dugme "Nazad" u pregledniku
- * i linkovi koji se mogu poslati (npr. #/kuhinje/01-kuhinja-siva-hrast).
- */
-function parseHash(hash: string): Route {
-  const value = decodeURIComponent(hash.replace(/^#/, ''));
-  if (!value.startsWith('/')) {
-    return { page: 'home', anchor: value || undefined };
-  }
-  const [first, second] = value.split('/').filter(Boolean);
-  if (first === 'o-nama') return { page: 'aboutus' };
-  if (first && isCategory(first)) return { page: first, projectId: second };
-  return { page: 'home' };
-}
-
-function buildHash(page: PageType, projectId?: string) {
-  if (page === 'home') return '#/';
-  if (page === 'aboutus') return '#/o-nama';
-  return projectId ? `#/${page}/${encodeURIComponent(projectId)}` : `#/${page}`;
-}
+const currentRoute = () => parseLocation(window.location.pathname, window.location.hash);
 
 const scrollToSection = (id: string) => {
   setTimeout(() => {
@@ -49,21 +25,25 @@ const scrollToSection = (id: string) => {
 };
 
 export function App() {
-  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+  const [route, setRoute] = useState<Route>(() => {
+    upgradeLegacyHash();
+    return currentRoute();
+  });
 
-  useEffect(() => {
-    const onHashChange = () => {
-      const next = parseHash(window.location.hash);
-      setRoute(next);
-      if (next.anchor) {
-        scrollToSection(next.anchor);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  // Promjena adrese (klik na link, dugme Nazad/Naprijed u pregledniku)
+  useEffect(
+    () =>
+      subscribe(() => {
+        const next = currentRoute();
+        setRoute(next);
+        if (next.anchor) {
+          scrollToSection(next.anchor);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }),
+    []
+  );
 
   useEffect(() => {
     // Ako se sajt otvori direktno na sekciji (npr. /#kontakt)
@@ -71,27 +51,18 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Naslov i opis stranice za Google / dijeljenje linka
+  useEffect(() => {
+    applyMeta(route);
+  }, [route.page, route.projectId]);
+
   const navigateTo = useCallback((page: PageType, projectId?: string) => {
-    const hash = buildHash(page, projectId);
-    if (window.location.hash === hash) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      window.location.hash = hash;
-    }
+    navigate(pathFor(page, projectId));
   }, []);
 
   const goHome = useCallback(() => navigateTo('home'), [navigateTo]);
 
-  const goToSection = useCallback(
-    (id: string) => {
-      if (route.page !== 'home') {
-        setRoute({ page: 'home' });
-        window.history.pushState(null, '', '#/');
-      }
-      scrollToSection(id);
-    },
-    [route.page]
-  );
+  const goToSection = useCallback((id: string) => navigate(`/#${id}`), []);
 
   const goToContact = useCallback(() => goToSection('kontakt'), [goToSection]);
   const goToGallery = useCallback(() => goToSection('galerija'), [goToSection]);

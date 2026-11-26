@@ -160,7 +160,7 @@ export function AboutUsPage({ onBack, onContact, onNavigateGallery }: AboutUsPag
       </section>
 
       {/* Ko smo mi */}
-      <section className="container mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-[0.8fr_1.2fr] md:px-6 md:py-32">
+      <section className="container mx-auto grid max-w-7xl gap-12 px-4 py-14 md:grid-cols-[0.8fr_1.2fr] md:px-6 md:py-32">
         <div>
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.25em] text-[#C41E3A]">Ко смо ми</p>
           <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl md:text-5xl">Поносни на оно што је иза нас. Радознали за оно што долази.</h2>
@@ -176,25 +176,25 @@ export function AboutUsPage({ onBack, onContact, onNavigateGallery }: AboutUsPag
       </section>
 
       {/* Istorijat */}
-      <section className="bg-[#2C1810] py-20 text-white md:py-28">
+      <section className="bg-[#2C1810] py-14 text-white md:py-28">
         <div className="container mx-auto max-w-7xl px-4 md:px-6">
-          <div className="mb-16 max-w-3xl">
+          <div className="mb-10 max-w-3xl md:mb-16">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.25em] text-[#E4B37B]">Историјат</p>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-6xl">Напредак који није прескочио ниједан корак.</h2>
           </div>
           <div className="relative grid gap-0 md:grid-cols-4">
             <div className="absolute left-0 right-0 top-4 hidden h-px bg-white/20 md:block" />
             {timeline.map((item, index) => (
-              <motion.article key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className="relative border-l border-white/20 pb-12 pl-8 md:border-l-0 md:border-t-0 md:pb-0 md:pl-0 md:pr-8">
+              <motion.article key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className="relative border-l border-white/20 pb-8 pl-8 md:border-l-0 md:border-t-0 md:pb-0 md:pl-0 md:pr-8">
                 <div className="absolute -left-[7px] top-0 h-3.5 w-3.5 rounded-full border-4 border-[#2C1810] bg-[#E4B37B] md:left-0 md:top-2" />
-                <p className="mb-8 text-sm font-bold uppercase tracking-[0.18em] text-[#E4B37B] md:mt-10">{item.period}</p>
+                <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#E4B37B] md:mb-8 md:mt-10">{item.period}</p>
                 <h3 className="mb-4 text-xl font-bold">{item.title}</h3>
                 <p className="leading-relaxed text-white/60">{item.text}</p>
               </motion.article>
             ))}
           </div>
 
-          <div className="mt-16 grid gap-4 border-t border-white/15 pt-10 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 border-t border-white/15 pt-8 md:mt-16 md:grid-cols-2 md:pt-10">
             {recognitions.map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex gap-5 rounded-2xl bg-white/5 p-6">
                 <Icon className="h-8 w-8 shrink-0 text-[#E4B37B]" />
@@ -206,8 +206,8 @@ export function AboutUsPage({ onBack, onContact, onNavigateGallery }: AboutUsPag
       </section>
 
       {/* Tendencije: opremanje cijelog stana */}
-      <section className="container mx-auto max-w-7xl px-4 py-20 md:px-6 md:py-28">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <section className="container mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-28">
+        <div className="mb-8 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.25em] text-[#C41E3A]">Тенденције у 2025.</p>
             <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl md:text-6xl">Опремите цијели стан — на једном мјесту.</h2>
@@ -217,7 +217,7 @@ export function AboutUsPage({ onBack, onContact, onNavigateGallery }: AboutUsPag
         </div>
         <div className="grid gap-px overflow-hidden rounded-2xl bg-black/10 md:grid-cols-2 lg:grid-cols-4">
           {fullApartment.map(({ icon: Icon, number, title, text }) => (
-            <article key={title} className="bg-white p-8 md:p-10">
+            <article key={title} className="bg-white p-6 md:p-10">
               <div className="mb-8 flex items-start justify-between md:mb-16"><Icon className="h-8 w-8 text-[#C41E3A]" /><span className="text-sm font-bold text-gray-300">{number}</span></div>
               <h3 className="mb-4 text-2xl font-bold text-gray-900">{title}</h3>
               <p className="leading-relaxed text-gray-600">{text}</p>
@@ -227,7 +227,7 @@ export function AboutUsPage({ onBack, onContact, onNavigateGallery }: AboutUsPag
       </section>
 
       {/* Prednosti */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-14 md:py-28">
         <div className="container mx-auto grid max-w-7xl gap-14 px-4 md:grid-cols-2 md:px-6">
           <div className="relative min-h-[400px] overflow-hidden rounded-2xl md:min-h-[560px]">
             <img src={sideImage} alt="Намјештај по мјери из наше радионице" className="absolute inset-0 h-full w-full object-cover" />
@@ -253,7 +253,7 @@ export function AboutUsPage({ onBack, onContact, onNavigateGallery }: AboutUsPag
       </section>
 
       {/* Lojalnost */}
-      <section className="container mx-auto max-w-7xl px-4 py-20 md:px-6 md:py-28">
+      <section className="container mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-28">
         <div className="rounded-3xl bg-[#C41E3A] px-6 py-12 text-white md:px-14 md:py-16">
           <div className="grid gap-12 md:grid-cols-[1.2fr_0.8fr] md:items-end">
             <div>
@@ -270,7 +270,7 @@ export function AboutUsPage({ onBack, onContact, onNavigateGallery }: AboutUsPag
       </section>
 
       {/* Poziv */}
-      <section className="bg-[#211510] py-20 text-white md:py-28">
+      <section className="bg-[#211510] py-14 text-white md:py-28">
         <div className="container mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-4 md:flex-row md:items-end md:px-6">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.25em] text-[#E4B37B]">Сљедеће поглавље</p>

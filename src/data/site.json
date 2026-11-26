@@ -1,0 +1,80 @@
+{
+  "_napomena": "Glavni podaci sajta. Koristi ih i sajt (kontakt, mapa, footer, naslovi stranica) i build skripta scripts/seo.mjs (Google podaci, sitemap). Kad kupite domen, promijeni samo siteUrl.",
+
+  "siteUrl": "https://enterijerilotonamjestaj.netlify.app",
+  "name": "Лото намјештај",
+  "legalName": "Enterijeri Loto Namjestaj",
+  "alternateNames": ["Enterijeri Loto Namjestaj", "Loto namještaj", "Loto Namjestaj", "Ентеријери Лото намјештај"],
+
+  "contact": {
+    "phoneDisplay": "065 671-097",
+    "phoneTel": "+38765671097",
+    "mobileDisplay": "065 671-097",
+    "mobileInternational": "38765671097",
+    "email": "info@loto-namjestaj.ba",
+    "emailConfirmed": false
+  },
+
+  "address": {
+    "street": "Пиланска улица",
+    "streetLatin": "Pilanska",
+    "postalCode": "78000",
+    "city": "Бањалука",
+    "cityLatin": "Banja Luka",
+    "countryCode": "BA",
+    "lat": 44.7841333,
+    "lng": 17.2084277,
+    "googleMapsUrl": "https://maps.app.goo.gl/8ZLmJPRJwAdfRtKY7"
+  },
+
+  "hours": [
+    { "days": "Понедјељак – Петак", "time": "08:00 – 16:00", "dayCodes": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00" },
+    { "days": "Субота", "time": "09:00 – 13:00", "dayCodes": ["Saturday"], "opens": "09:00", "closes": "13:00" },
+    { "days": "Недјеља", "time": "Затворено", "dayCodes": [] }
+  ],
+
+  "social": {
+    "facebook": "https://www.facebook.com/Enterijerilotonamjestaj/",
+    "instagram": "https://www.instagram.com/loto.namjestaj/"
+  },
+
+  "seo": {
+    "titleSuffix": "Лото намјештај Бањалука",
+    "ogImage": "/og-image.jpg",
+    "keywords": "намјештај по мјери, кухиње по мјери, Бањалука, ентеријери, плакари, namještaj po mjeri, namjestaj po mjeri, namestaj po meri, kuhinje po mjeri, kuhinje po meri, Banja Luka, Banjaluka, enterijeri, plakari po mjeri, ugradni ormari, Loto namjestaj",
+    "pages": {
+      "home": {
+        "title": "Лото намјештај Бањалука – кухиње и намјештај по мјери | Kuhinje i namještaj po mjeri Banja Luka",
+        "description": "Пројектовање, израда и монтажа кухиња и намјештаја по мјери у Бањалуци. Више од 30 година искуства и 5000+ кухиња. Kuhinje po mjeri, plakari i enterijeri – Banja Luka."
+      },
+      "aboutus": {
+        "title": "О нама – 30+ година искуства | Лото намјештај Бањалука (Loto namještaj)",
+        "description": "Породична фирма из Бањалуке са више од 30 година искуства, признањем „Златни дуб“ и 5000+ урађених кухиња. Enterijeri Loto namještaj – namještaj po mjeri Banja Luka."
+      },
+      "kuhinje": {
+        "title": "Кухиње по мјери Бањалука – Лото намјештај | Kuhinje po mjeri Banja Luka",
+        "description": "Кухиње по мјери у Бањалуци – од идеје и мјерења до израде и монтаже. Погледајте наше урађене кухиње. Kuhinje po mjeri Banja Luka, izrada i montaža."
+      },
+      "dnevne-sobe": {
+        "title": "Дневне собе и ТВ зидови по мјери – Лото намјештај | Dnevne sobe po mjeri Banja Luka",
+        "description": "ТВ зидови, комоде, регали и полице по мјери за ваш дневни боравак. Dnevne sobe i TV zidovi po mjeri – Banja Luka."
+      },
+      "plakari-hodnici": {
+        "title": "Плакари и ходници по мјери – Лото намјештај | Plakari po mjeri Banja Luka",
+        "description": "Уградни и клизни плакари, ходници и предсобља по мјери – искориштен сваки центиметар. Plakari i ugradni ormari po mjeri – Banja Luka."
+      },
+      "kupatila": {
+        "title": "Купатила по мјери – Лото намјештај | Namještaj za kupatilo po mjeri Banja Luka",
+        "description": "Купатилски намјештај по мјери од материјала отпорних на влагу. Namještaj za kupatila po mjeri – Banja Luka."
+      },
+      "spavace-sobe": {
+        "title": "Спаваће собе и ормари по мјери – Лото намјештај | Spavaće sobe po mjeri Banja Luka",
+        "description": "Уградни ормари, кревети и комоде по мјери за вашу спаваћу собу. Spavaće sobe i ormari po mjeri – Banja Luka."
+      },
+      "poslovni-prostori": {
+        "title": "Намјештај за пословне просторе – Лото намјештај | Poslovni namještaj Banja Luka",
+        "description": "Намјештај по мјери за канцеларије, локале и апартмане. Namještaj po mjeri za poslovne prostore – Banja Luka."
+      }
+    }
+  }
+}

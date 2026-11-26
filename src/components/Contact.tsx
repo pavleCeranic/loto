@@ -74,12 +74,12 @@ export function Contact() {
           transition={{
             duration: 0.5
           }}
-          className="text-center mb-16">
+          className="text-center mb-8 md:mb-16">
 
           <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">
             Контактирајте нас
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto">
             Изаберите начин комуникације који вам највише одговара. Ту смо да
             одговоримо на сва ваша питања и помогнемо вам да реализујете своју
             идеју.
@@ -87,7 +87,7 @@ export function Contact() {
         </motion.div>
 
         {/* Contact Methods Grid */}
-        <div className="grid sm:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-2 gap-3 md:gap-6 mb-8 md:mb-12">
           {contactMethods.map((method, index) =>
           <motion.a
             key={index}
@@ -113,20 +113,20 @@ export function Contact() {
               duration: 0.4,
               delay: index * 0.1
             }}
-            className="group bg-[#FBF8F5] p-8 rounded-2xl hover:shadow-lg transition-all duration-300 hover:scale-[1.02]">
+            className="group bg-[#FBF8F5] p-4 md:p-8 rounded-2xl hover:shadow-lg transition-all duration-300 md:hover:scale-[1.02]">
 
-              <div className="flex items-start gap-5">
-                <div className="w-14 h-14 rounded-xl bg-[#C41E3A] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  <method.icon className="w-7 h-7 text-white" />
+              <div className="flex flex-col items-start gap-3 md:flex-row md:gap-5">
+                <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl bg-[#C41E3A] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <method.icon className="w-5 h-5 md:w-7 md:h-7 text-white" />
                 </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#C41E3A] transition-colors">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base md:text-xl font-bold text-gray-900 mb-1 md:mb-2 group-hover:text-[#C41E3A] transition-colors">
                     {method.label}
                   </h3>
-                  <p className="text-gray-900 font-semibold mb-1">
+                  <p className="text-[13px] md:text-base text-gray-900 font-semibold mb-1 break-words">
                     {method.value}
                   </p>
-                  <p className="text-sm text-gray-600">{method.description}</p>
+                  <p className="hidden md:block text-sm text-gray-600">{method.description}</p>
                 </div>
               </div>
             </motion.a>
@@ -152,7 +152,7 @@ export function Contact() {
           }}
           className="text-center">
 
-          <p className="text-gray-600 mb-6 text-lg">
+          <p className="text-gray-600 mb-4 md:mb-6 text-base md:text-lg">
             Пратите нас на друштвеним мрежама
           </p>
           <div className="flex justify-center gap-4">
@@ -168,10 +168,10 @@ export function Contact() {
               whileTap={{
                 scale: 0.95
               }}
-              className={`w-16 h-16 rounded-full bg-gray-900 flex items-center justify-center text-white transition-all duration-300 ${social.color} hover:shadow-xl`}
+              className={`w-12 h-12 md:w-16 md:h-16 rounded-full bg-gray-900 flex items-center justify-center text-white transition-all duration-300 ${social.color} hover:shadow-xl`}
               aria-label={social.label}>
 
-                <social.icon className="w-7 h-7" />
+                <social.icon className="w-5 h-5 md:w-7 md:h-7" />
               </motion.a>
             )}
           </div>
@@ -194,7 +194,7 @@ export function Contact() {
             duration: 0.5,
             delay: 0.5
           }}
-          className="mt-12 bg-[#C41E3A]/5 border border-[#C41E3A]/20 rounded-2xl p-6 text-center">
+          className="mt-12 hidden md:block bg-[#C41E3A]/5 border border-[#C41E3A]/20 rounded-2xl p-6 text-center">
 
           <p className="text-gray-900 font-semibold mb-2">Радно вријеме</p>
           <div className="flex flex-col items-center gap-1 text-gray-600 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6">

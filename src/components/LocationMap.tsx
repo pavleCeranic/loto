@@ -26,7 +26,7 @@ export function LocationMap() {
           }}
           className="relative order-2 lg:order-1">
           
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] bg-gray-100">
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[16/10] sm:aspect-[4/3] bg-gray-100">
             <iframe
               src={mapsEmbedUrl}
               width="100%"
@@ -69,17 +69,17 @@ export function LocationMap() {
             {siteInfo.address.street}, Бањалука
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 md:mb-6 tracking-tight">
             Посјетите нашу радионицу
           </h2>
 
-          <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+          <p className="text-gray-600 text-base md:text-lg mb-6 md:mb-8 leading-relaxed">
             Дођите и видите како настаје ваш намјештај. Прегледајте узорке
             материјала, опипајте квалитет обраде, и разговарајте директно са
             мајсторима који ће радити на вашем пројекту.
           </p>
 
-          <div className="grid sm:grid-cols-2 gap-6 mb-10">
+          <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-10">
             <motion.div
               initial={{
                 opacity: 0,
@@ -138,12 +138,12 @@ export function LocationMap() {
           </div>
 
           {/* Adresa i radno vrijeme */}
-          <div className="mb-8 grid overflow-hidden rounded-xl bg-white shadow-sm sm:grid-cols-2">
+          <div className="mb-6 md:mb-8 grid overflow-hidden rounded-xl bg-white shadow-sm sm:grid-cols-2">
             <a
               href={mapsSearchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group border-b border-gray-100 p-6 transition-colors hover:bg-[#C41E3A]/5 sm:border-b-0 sm:border-r">
+              className="group border-b border-gray-100 p-5 md:p-6 transition-colors hover:bg-[#C41E3A]/5 sm:border-b-0 sm:border-r">
               <div className="mb-3 flex items-center gap-3">
                 <MapPinIcon className="h-5 w-5 text-[#C41E3A]" />
                 <h3 className="font-bold text-gray-900">Адреса</h3>
@@ -152,7 +152,7 @@ export function LocationMap() {
               <p className="text-gray-600">{siteInfo.address.city}</p>
               <p className="mt-3 text-sm font-semibold text-[#C41E3A] group-hover:underline">Отвори у Google мапама →</p>
             </a>
-            <div className="p-6">
+            <div className="p-5 md:p-6">
               <div className="mb-3 flex items-center gap-3">
                 <ClockIcon className="h-5 w-5 text-[#C41E3A]" />
                 <h3 className="font-bold text-gray-900">Радно вријеме</h3>
@@ -177,17 +177,20 @@ export function LocationMap() {
               
               Упутства за долазак
             </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() =>
-              document.getElementById('kontakt')?.scrollIntoView({
-                behavior: 'smooth'
-              })
-              }>
-              
-              Закажите посјету
-            </Button>
+            {/* Na telefonu suvišno: kontakt je odmah ispod */}
+            <div className="hidden sm:block">
+              <Button
+                variant="outline"
+                size="lg"
+                className="w-full"
+                onClick={() =>
+                document.getElementById('kontakt')?.scrollIntoView({
+                  behavior: 'smooth'
+                })
+                }>
+                Закажите посјету
+              </Button>
+            </div>
           </div>
         </motion.div>
       </div>

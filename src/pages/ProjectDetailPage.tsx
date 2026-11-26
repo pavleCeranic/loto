@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, Maximize2Icon, PhoneIcon, XIcon } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import type { Project } from '../data/projects';
+import { pathFor } from '../router';
 
 interface ProjectDetailPageProps {
   project: Project;
@@ -94,7 +95,7 @@ export function ProjectDetailPage({ project, serviceTitle, nextProject, onOpenPr
               >
                 <img
                   src={image.src}
-                  alt={`${title} — фотографија ${index + 1}`}
+                  alt={`${title} – ${serviceTitle}, фотографија ${index + 1}`}
                   loading={index ? 'lazy' : 'eager'}
                   className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
                 />
@@ -113,9 +114,12 @@ export function ProjectDetailPage({ project, serviceTitle, nextProject, onOpenPr
 
       {nextProject && (
         <section className="container mx-auto max-w-7xl px-4 pb-14 md:pb-24 md:px-6">
-          <button
-            type="button"
-            onClick={() => onOpenProject(nextProject.id)}
+          <a
+            href={pathFor(project.category, nextProject.id)}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenProject(nextProject.id);
+            }}
             className="group grid w-full items-center gap-6 border-t border-black/10 pt-6 text-left md:pt-8 md:grid-cols-[1fr_auto]"
           >
             <div className="flex items-center gap-6">
@@ -128,7 +132,7 @@ export function ProjectDetailPage({ project, serviceTitle, nextProject, onOpenPr
             <span className="hidden h-12 w-12 items-center justify-center rounded-full bg-[#C41E3A] text-white transition-transform group-hover:translate-x-1 md:flex">
               <ArrowRightIcon className="h-5 w-5" />
             </span>
-          </button>
+          </a>
         </section>
       )}
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeftIcon, ArrowUpRightIcon, PhoneIcon, ImagesIcon } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { pathFor } from '../router';
 import { ProjectDetailPage } from './ProjectDetailPage';
 import { CategoryId, categories, getCategoryCover, getProjectsByCategory } from '../data/projects';
 
@@ -128,15 +129,18 @@ export function ServiceGalleryPage({
         ) : (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {categoryProjects.map((project, index) => (
-              <motion.button
+              <motion.a
                 key={project.id}
-                type="button"
-                onClick={() => onOpenProject(project.id)}
+                href={pathFor(serviceType, project.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenProject(project.id);
+                }}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: index * 0.07 }}
-                className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-xl text-left shadow-sm focus:outline-none focus:ring-4 focus:ring-[#C41E3A]/30"
+                className="group relative block aspect-[4/3] cursor-pointer overflow-hidden rounded-xl text-left shadow-sm focus:outline-none focus:ring-4 focus:ring-[#C41E3A]/30"
               >
                 <img
                   src={project.cover.thumb}
@@ -159,7 +163,7 @@ export function ServiceGalleryPage({
                     </span>
                   </div>
                 </div>
-              </motion.button>
+              </motion.a>
             ))}
           </div>
         )}

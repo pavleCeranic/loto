@@ -4,6 +4,7 @@ import { Facebook, Instagram } from 'lucide-react';
 import type { PageType } from '../App';
 import { categories, categoryOrder, getProjectsByCategory } from '../data/projects';
 import { mapsSearchUrl, siteInfo } from '../data/siteInfo';
+import { handleLinkClick } from '../router';
 
 interface FooterProps {
   onNavigate?: (page: PageType) => void;
@@ -13,11 +14,11 @@ const linkClass = 'text-gray-400 hover:text-white transition-colors';
 
 // "#sekcija" linkovi rade sa svake stranice: App ih prepoznaje i vraća na naslovnu
 const quickLinks = [
-  { label: 'Услуге', href: '#usluge' },
-  { label: 'Процес рада', href: '#proces' },
-  { label: 'Галерија радова', href: '#galerija' },
-  { label: 'Локација и радно вријеме', href: '#lokacija' },
-  { label: 'Контакт', href: '#kontakt' }
+  { label: 'Услуге', href: '/#usluge' },
+  { label: 'Процес рада', href: '/#proces' },
+  { label: 'Галерија радова', href: '/#galerija' },
+  { label: 'Локација и радно вријеме', href: '/#lokacija' },
+  { label: 'Контакт', href: '/#kontakt' }
 ];
 
 // Prikazuju se samo kategorije koje imaju bar jedan projekat
@@ -31,7 +32,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
             <a
-              href="#/"
+              href="/"
               className="mb-6 block"
               onClick={(e) => {
                 e.preventDefault();
@@ -39,11 +40,11 @@ export function Footer({ onNavigate }: FooterProps) {
               }}>
               <img
                 src="/logo_jocin.svg"
-                alt="ЛОТО"
+                alt="Лото намјештај"
                 className="h-10" />
 
             </a>
-            <p className="text-gray-400 leading-relaxed mb-6">
+            <p className="text-gray-400 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
               30 година традиције у изради намјештаја по мјери, са преко 5000 завршених пројеката.
             </p>
             <div className="flex gap-4">
@@ -67,12 +68,12 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Links */}
-          <div>
+          <div className="hidden lg:block">
             <h3 className="text-base font-bold mb-4 md:text-lg md:mb-6">Брзи линкови</h3>
             <ul className="space-y-3 md:space-y-4">
               <li>
                 <a
-                  href="#/o-nama"
+                  href="/o-nama"
                   className={linkClass}
                   onClick={(e) => {
                     e.preventDefault();
@@ -83,7 +84,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               {quickLinks.map((link) =>
               <li key={link.href}>
-                  <a href={link.href} className={linkClass}>
+                  <a href={link.href} className={linkClass} onClick={(e) => handleLinkClick(e, link.href)}>
                     {link.label}
                   </a>
                 </li>
@@ -92,13 +93,13 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Services */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="text-base font-bold mb-4 md:text-lg md:mb-6">Услуге</h3>
-            <ul className="space-y-3 md:space-y-4">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3 lg:block lg:space-y-4">
               {serviceLinks.map((id) =>
               <li key={id}>
                   <a
-                    href={`#/${id}`}
+                    href={`/${id}`}
                     className={linkClass}
                     onClick={(e) => {
                       e.preventDefault();
@@ -122,7 +123,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   {siteInfo.address.city}, БиХ
                 </a>
               </li>
-              <li className="text-gray-400 text-sm">
+              <li className="hidden lg:block text-gray-400 text-sm">
                 {siteInfo.hours.map((h) =>
                 <span key={h.days} className="block">
                     {h.days}: <span className="text-gray-300">{h.time}</span>

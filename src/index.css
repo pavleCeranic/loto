@@ -15,3 +15,12 @@
   --color-accent: #D4A574;
   --color-dark: #2C1810;
 }
+
+/* Vodoravni karusel bez vidljivog scrollbara (galerija na telefonu) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
